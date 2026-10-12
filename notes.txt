@@ -1,0 +1,20 @@
+count	1679	Nombre de valeurs disponibles pour cet attribut
+mean	0.017981	Moyenne des valeurs sur les 1 679 images
+std	0.079440	Écart-type : mesure la dispersion des valeurs
+min	0	Valeur minimale
+25%	0	Au moins 25 % des valeurs sont inférieures ou égales à 0
+50%	0	Médiane : au moins la moitié des valeurs sont nulles
+75%	0	Au moins 75 % des valeurs sont inférieures ou égales à 0
+max	0.69854	Valeur maximale observée
+
+Moyenne des écarts-types = 0.0722 : en moyenne, les valeurs des différents attributs sont relativement peu dispersées autour de leur moyenne
+
+
+Pourquoi y a-t-il autant de zéros ?
+C'est intéressant dans ton projet, car les attributs sont des descripteurs HOG (Histogram of Oriented Gradients).
+Les HOG décrivent les orientations des contours et des variations d'intensité dans une image. Certains descripteurs peuvent être nuls lorsqu'une orientation particulière est peu ou pas représentée dans une zone de l'image.
+Par exemple, dans ton tableau :
+- La colonne 0 a une moyenne et un écart-type égaux à zéro : elle semble constante.
+- La colonne 0.29347 a une moyenne de 0.017981, une médiane nulle et un maximum de 0.69854 : elle est nulle pour une grande partie des images, mais prend parfois des valeurs positives.
+- La colonne 0.41503 a une moyenne de 0.038205 et un maximum de 0.90907 : elle présente également des valeurs variables.
+Cela n'est pas forcément un problème. Les descripteurs HOG sont souvent creux, c'est-à-dire qu'ils contiennent beaucoup de zéros.
