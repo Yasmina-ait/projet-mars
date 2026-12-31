@@ -18,3 +18,120 @@ Par exemple, dans ton tableau :
 - La colonne 0.29347 a une moyenne de 0.017981, une médiane nulle et un maximum de 0.69854 : elle est nulle pour une grande partie des images, mais prend parfois des valeurs positives.
 - La colonne 0.41503 a une moyenne de 0.038205 et un maximum de 0.90907 : elle présente également des valeurs variables.
 Cela n'est pas forcément un problème. Les descripteurs HOG sont souvent creux, c'est-à-dire qu'ils contiennent beaucoup de zéros.
+
+=== Classification : essais séparés ===
+Protocole : 1 344 images d'entraînement, 336 de validation stratifiée, graine 42.
+Préparation : imputation médiane, suppression des constantes et standardisation ajustées sur l'entraînement.
+Classe positive : 2 (présence de volcan). Mesures sur la validation.
+Les méthodes d'ensemble sont évaluées séparément, sans combinaison entre les essais.
+
+SVM linéaire : accuracy=0.8720, précision=0.8571, rappel=0.8929, F1=0.8746, durée=3.9s ; paramètres=SVC(C=1, kernel='linear')
+Régression logistique : accuracy=0.8661, précision=0.8555, rappel=0.8810, F1=0.8680, durée=0.5s ; paramètres=LogisticRegression(max_iter=1500, random_state=42)
+SVM RBF : accuracy=0.8780, précision=0.9504, rappel=0.7976, F1=0.8673, durée=7.1s ; paramètres=SVC(C=1)
+Forêt aléatoire : accuracy=0.8363, précision=0.8087, rappel=0.8810, F1=0.8433, durée=3.2s ; paramètres=RandomForestClassifier(n_estimators=150, n_jobs=2, random_state=42)
+Bagging : accuracy=0.8363, précision=0.8383, rappel=0.8333, F1=0.8358, durée=31.6s ; paramètres=BaggingClassifier(n_estimators=30, n_jobs=2, random_state=42)
+Wagging : accuracy=0.8065, précision=0.7877, rappel=0.8393, F1=0.8127, durée=138.8s ; paramètres=Wagging()
+AdaBoost discret : accuracy=0.8185, précision=0.8591, rappel=0.7619, F1=0.8076, durée=9.6s ; paramètres=AdaBoostClassifier(algorithm='SAMME', random_state=42)
+Bayes naïf gaussien : accuracy=0.8185, précision=0.8849, rappel=0.7321, F1=0.8013, durée=0.6s ; paramètres=GaussianNB()
+AdaBoost réel : accuracy=0.7857, précision=0.7759, rappel=0.8036, F1=0.7895, durée=9.4s ; paramètres=AdaBoostClassifier(random_state=42)
+LogitBoost : accuracy=0.7976, précision=0.8378, rappel=0.7381, F1=0.7848, durée=8.6s ; paramètres=LogitBoost()
+EmphasisBoost : accuracy=0.8006, précision=0.8531, rappel=0.7262, F1=0.7846, durée=9.4s ; paramètres=EmphasisBoost()
+SVM polynomial : accuracy=0.6488, précision=0.5880, rappel=0.9940, F1=0.7389, durée=8.9s ; paramètres=SVC(C=1, kernel='poly')
+Arbre de décision : accuracy=0.7321, précision=0.7321, rappel=0.7321, F1=0.7321, durée=3.5s ; paramètres=DecisionTreeClassifier(random_state=42)
+KNN k=3 : accuracy=0.6577, précision=0.6047, rappel=0.9107, F1=0.7268, durée=0.8s ; paramètres=KNeighborsClassifier(n_neighbors=3)
+KNN k=5 : accuracy=0.6399, précision=0.5880, rappel=0.9345, F1=0.7218, durée=0.7s ; paramètres=KNeighborsClassifier()
+KNN k=11 : accuracy=0.6101, précision=0.5623, rappel=0.9940, F1=0.7183, durée=0.6s ; paramètres=KNeighborsClassifier(n_neighbors=11)
+
+Classement provisoire par F1 puis accuracy : SVM linéaire.
+=== Fin des essais de classification ===
+
+=== Combinaisons autour du SVM ===
+Même séparation stratifiée que les essais précédents, graine 42.
+1 344 images d'entraînement et 336 de validation. Classe positive : 2.
+Pipelines ajustés sur l'entraînement. Classement par F1 puis accuracy.
+
+Empilement SVM + forêt + logistique : accuracy=0.8839, précision=0.8686, rappel=0.9048, F1=0.8863, durée=35.5s
+Vote SVM RBF + forêt + logistique : accuracy=0.8839, précision=0.8862, rappel=0.8810, F1=0.8836, durée=34.4s
+Bagging de SVM linéaires : accuracy=0.8839, précision=0.8957, rappel=0.8690, F1=0.8822, durée=15.4s
+PCA 200 + SVM RBF : accuracy=0.8810, précision=0.8902, rappel=0.8690, F1=0.8795, durée=2.8s
+PCA 200 + vote SVM RBF et forêt : accuracy=0.8750, précision=0.8750, rappel=0.8750, F1=0.8750, durée=6.7s
+Référence SVM linéaire : accuracy=0.8720, précision=0.8571, rappel=0.8929, F1=0.8746, durée=5.6s
+Vote SVM RBF + forêt : accuracy=0.8720, précision=0.8743, rappel=0.8690, F1=0.8716, durée=35.3s
+Vote SVM linéaire + logistique : accuracy=0.8661, précision=0.8555, rappel=0.8810, F1=0.8680, durée=18.5s
+Référence SVM RBF : accuracy=0.8780, précision=0.9504, rappel=0.7976, F1=0.8673, durée=8.4s
+Sélection F 1000 + SVM RBF : accuracy=0.8661, précision=0.9073, rappel=0.8155, F1=0.8589, durée=3.9s
+PCA 100 + SVM linéaire : accuracy=0.8571, précision=0.8846, rappel=0.8214, F1=0.8519, durée=25.4s
+Sélection F 1000 + PCA 100 + SVM linéaire : accuracy=0.8304, précision=0.8323, rappel=0.8274, F1=0.8299, durée=14.3s
+PCA 300 + SVM linéaire : accuracy=0.8214, précision=0.8293, rappel=0.8095, F1=0.8193, durée=13.6s
+Sélection F 500 + SVM linéaire : accuracy=0.7857, précision=0.7927, rappel=0.7738, F1=0.7831, durée=7.8s
+Forêt sélection 500 + SVM linéaire : accuracy=0.7708, précision=0.7600, rappel=0.7917, F1=0.7755, durée=6.3s
+
+Meilleur F1 : Empilement SVM + forêt + logistique
+Écart de F1 avec la meilleure référence : 0.0117
+Résultats exploratoires sur une validation déjà utilisée pour les essais précédents.
+=== Fin des combinaisons SVM ===
+
+=== Validation croisée sur 5 plis ===
+5 plis stratifiés, graine 2026. Empilement avec 3 plis internes.
+Préparation réapprise dans chaque pli. Classe positive : 2.
+Classement des candidats par F1 moyen, puis accuracy.
+
+Empilement SVM + forêt + logistique
+  Pli 1 : accuracy=0.8512, précision=0.8598, rappel=0.8393, F1=0.8494, durée=21.0s
+  Pli 2 : accuracy=0.8244, précision=0.8303, rappel=0.8155, F1=0.8228, durée=20.9s
+  Pli 3 : accuracy=0.8810, précision=0.8902, rappel=0.8690, F1=0.8795, durée=20.9s
+  Pli 4 : accuracy=0.8780, précision=0.9045, rappel=0.8452, F1=0.8738, durée=20.7s
+  Pli 5 : accuracy=0.8690, précision=0.8780, rappel=0.8571, F1=0.8675, durée=20.8s
+  Moyenne Accuracy : 0.8607 ± 0.0234
+  Moyenne Précision classe 2 : 0.8726 ± 0.0288
+  Moyenne Rappel classe 2 : 0.8452 ± 0.0202
+  Moyenne F1 classe 2 : 0.8586 ± 0.0230
+
+Vote SVM RBF + forêt + logistique
+  Pli 1 : accuracy=0.8661, précision=0.8820, rappel=0.8452, F1=0.8632, durée=20.0s
+  Pli 2 : accuracy=0.8214, précision=0.8253, rappel=0.8155, F1=0.8204, durée=20.7s
+  Pli 3 : accuracy=0.8869, précision=0.9012, rappel=0.8690, F1=0.8848, durée=19.3s
+  Pli 4 : accuracy=0.8661, précision=0.8917, rappel=0.8333, F1=0.8615, durée=20.0s
+  Pli 5 : accuracy=0.8750, précision=0.8750, rappel=0.8750, F1=0.8750, durée=19.4s
+  Moyenne Accuracy : 0.8631 ± 0.0248
+  Moyenne Précision classe 2 : 0.8750 ± 0.0295
+  Moyenne Rappel classe 2 : 0.8476 ± 0.0248
+  Moyenne F1 classe 2 : 0.8610 ± 0.0246
+
+Bagging de SVM linéaires
+  Pli 1 : accuracy=0.8542, précision=0.8790, rappel=0.8214, F1=0.8492, durée=10.9s
+  Pli 2 : accuracy=0.8274, précision=0.8526, rappel=0.7917, F1=0.8210, durée=7.3s
+  Pli 3 : accuracy=0.8750, précision=0.8938, rappel=0.8512, F1=0.8720, durée=7.6s
+  Pli 4 : accuracy=0.8780, précision=0.9379, rappel=0.8095, F1=0.8690, durée=7.6s
+  Pli 5 : accuracy=0.8661, précision=0.8727, rappel=0.8571, F1=0.8649, durée=7.5s
+  Moyenne Accuracy : 0.8601 ± 0.0205
+  Moyenne Précision classe 2 : 0.8872 ± 0.0320
+  Moyenne Rappel classe 2 : 0.8262 ± 0.0277
+  Moyenne F1 classe 2 : 0.8552 ± 0.0210
+
+SVM linéaire
+  Pli 1 : accuracy=0.8274, précision=0.8198, rappel=0.8393, F1=0.8294, durée=3.1s
+  Pli 2 : accuracy=0.8006, précision=0.7821, rappel=0.8333, F1=0.8069, durée=3.0s
+  Pli 3 : accuracy=0.8542, précision=0.8521, rappel=0.8571, F1=0.8546, durée=3.2s
+  Pli 4 : accuracy=0.8244, précision=0.8344, rappel=0.8095, F1=0.8218, durée=3.1s
+  Pli 5 : accuracy=0.8304, précision=0.8284, rappel=0.8333, F1=0.8309, durée=3.0s
+  Moyenne Accuracy : 0.8274 ± 0.0191
+  Moyenne Précision classe 2 : 0.8233 ± 0.0259
+  Moyenne Rappel classe 2 : 0.8345 ± 0.0170
+  Moyenne F1 classe 2 : 0.8287 ± 0.0173
+
+Modèle retenu : Vote SVM RBF + forêt + logistique
+F1 moyen : 0.8610
+Les méthodes ont été sélectionnées après exploration de ces données.
+=== Fin de la validation croisée ===
+
+=== Prédiction finale ===
+Modèle retenu après comparaison : Vote SVM RBF + forêt + logistique
+F1 moyen en validation croisée : 0.8610
+Réentraînement sur les 1 680 images étiquetées.
+Prédiction des 420 images inconnues dans leur ordre d'origine.
+Classe 1 (sans volcan) : 207
+Classe 2 (avec volcan) : 213
+Fichier : prediction.csv, une classe par ligne, sans en-tête.
+Les classes réelles des images inconnues ne sont pas disponibles.
+=== Fin de la prédiction finale ===
