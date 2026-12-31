@@ -193,13 +193,135 @@
   ],
   "matrice_finale": [
     [
-      749,
-      91
+      757,
+      83
     ],
     [
-      111,
-      729
+      130,
+      710
     ]
+  ],
+  "essais_combinaisons": [
+    {
+      "Méthode": "Empilement SVM + forêt + logistique",
+      "Accuracy": 0.8839285714,
+      "Précision classe 2": 0.8685714286,
+      "Rappel classe 2": 0.9047619048,
+      "F1 classe 2": 0.8862973761,
+      "Secondes": 34.4240161001
+    },
+    {
+      "Méthode": "Vote SVM RBF + forêt + logistique",
+      "Accuracy": 0.8839285714,
+      "Précision classe 2": 0.8862275449,
+      "Rappel classe 2": 0.880952381,
+      "F1 classe 2": 0.8835820896,
+      "Secondes": 30.0967695001
+    },
+    {
+      "Méthode": "Bagging de SVM linéaires",
+      "Accuracy": 0.8839285714,
+      "Précision classe 2": 0.8957055215,
+      "Rappel classe 2": 0.869047619,
+      "F1 classe 2": 0.8821752266,
+      "Secondes": 9.0645319
+    },
+    {
+      "Méthode": "PCA 200 + SVM RBF",
+      "Accuracy": 0.880952381,
+      "Précision classe 2": 0.8902439024,
+      "Rappel classe 2": 0.869047619,
+      "F1 classe 2": 0.8795180723,
+      "Secondes": 3.0144342999
+    },
+    {
+      "Méthode": "PCA 200 + vote SVM RBF et forêt",
+      "Accuracy": 0.875,
+      "Précision classe 2": 0.875,
+      "Rappel classe 2": 0.875,
+      "F1 classe 2": 0.875,
+      "Secondes": 8.1471723001
+    },
+    {
+      "Méthode": "Référence SVM linéaire",
+      "Accuracy": 0.8720238095,
+      "Précision classe 2": 0.8571428571,
+      "Rappel classe 2": 0.8928571429,
+      "F1 classe 2": 0.8746355685,
+      "Secondes": 4.1644933999
+    },
+    {
+      "Méthode": "Vote SVM RBF + forêt",
+      "Accuracy": 0.8720238095,
+      "Précision classe 2": 0.874251497,
+      "Rappel classe 2": 0.869047619,
+      "F1 classe 2": 0.871641791,
+      "Secondes": 27.2376446999
+    },
+    {
+      "Méthode": "Vote SVM linéaire + logistique",
+      "Accuracy": 0.8660714286,
+      "Précision classe 2": 0.8554913295,
+      "Rappel classe 2": 0.880952381,
+      "F1 classe 2": 0.8680351906,
+      "Secondes": 12.9560465
+    },
+    {
+      "Méthode": "Référence SVM RBF",
+      "Accuracy": 0.8779761905,
+      "Précision classe 2": 0.9503546099,
+      "Rappel classe 2": 0.7976190476,
+      "F1 classe 2": 0.8673139159,
+      "Secondes": 6.6554288
+    },
+    {
+      "Méthode": "Sélection F 1000 + SVM RBF",
+      "Accuracy": 0.8660714286,
+      "Précision classe 2": 0.9072847682,
+      "Rappel classe 2": 0.8154761905,
+      "F1 classe 2": 0.8589341693,
+      "Secondes": 3.4821883
+    },
+    {
+      "Méthode": "PCA 100 + SVM linéaire",
+      "Accuracy": 0.8571428571,
+      "Précision classe 2": 0.8846153846,
+      "Rappel classe 2": 0.8214285714,
+      "F1 classe 2": 0.8518518519,
+      "Secondes": 27.8267080998
+    },
+    {
+      "Méthode": "Sélection F 1000 + PCA 100 + SVM linéaire",
+      "Accuracy": 0.8303571429,
+      "Précision classe 2": 0.8323353293,
+      "Rappel classe 2": 0.8273809524,
+      "F1 classe 2": 0.8298507463,
+      "Secondes": 14.7323735
+    },
+    {
+      "Méthode": "PCA 300 + SVM linéaire",
+      "Accuracy": 0.8214285714,
+      "Précision classe 2": 0.8292682927,
+      "Rappel classe 2": 0.8095238095,
+      "F1 classe 2": 0.8192771084,
+      "Secondes": 14.3359013
+    },
+    {
+      "Méthode": "Sélection F 500 + SVM linéaire",
+      "Accuracy": 0.7857142857,
+      "Précision classe 2": 0.7926829268,
+      "Rappel classe 2": 0.7738095238,
+      "F1 classe 2": 0.7831325301,
+      "Secondes": 7.5389371
+    },
+    {
+      "Méthode": "Forêt sélection 500 + SVM linéaire",
+      "Accuracy": 0.7708333333,
+      "Précision classe 2": 0.76,
+      "Rappel classe 2": 0.7916666667,
+      "F1 classe 2": 0.7755102041,
+      "Secondes": 6.6860135
+    }
   ],
   "essais_initiaux": [
     {
@@ -331,127 +453,5 @@
       "Secondes": 0.4983
     }
   ],
-  "protocole_initial": "80 % entraînement, 20 % validation stratifiée, graine 42.",
-  "essais_combinaisons": [
-    {
-      "Méthode": "Empilement SVM + forêt + logistique",
-      "Accuracy": 0.8839,
-      "Précision classe 2": 0.8686,
-      "Rappel classe 2": 0.9048,
-      "F1 classe 2": 0.8863,
-      "Secondes": 27.5332
-    },
-    {
-      "Méthode": "Vote SVM RBF + forêt + logistique",
-      "Accuracy": 0.8839,
-      "Précision classe 2": 0.8862,
-      "Rappel classe 2": 0.881,
-      "F1 classe 2": 0.8836,
-      "Secondes": 29.7649
-    },
-    {
-      "Méthode": "Bagging de SVM linéaires",
-      "Accuracy": 0.8839,
-      "Précision classe 2": 0.8957,
-      "Rappel classe 2": 0.869,
-      "F1 classe 2": 0.8822,
-      "Secondes": 22.0002
-    },
-    {
-      "Méthode": "PCA 200 + SVM RBF",
-      "Accuracy": 0.881,
-      "Précision classe 2": 0.8902,
-      "Rappel classe 2": 0.869,
-      "F1 classe 2": 0.8795,
-      "Secondes": 2.415
-    },
-    {
-      "Méthode": "PCA 200 + vote SVM RBF et forêt",
-      "Accuracy": 0.875,
-      "Précision classe 2": 0.875,
-      "Rappel classe 2": 0.875,
-      "F1 classe 2": 0.875,
-      "Secondes": 5.5745
-    },
-    {
-      "Méthode": "Référence SVM linéaire",
-      "Accuracy": 0.872,
-      "Précision classe 2": 0.8571,
-      "Rappel classe 2": 0.8929,
-      "F1 classe 2": 0.8746,
-      "Secondes": 4.3317
-    },
-    {
-      "Méthode": "Vote SVM RBF + forêt",
-      "Accuracy": 0.872,
-      "Précision classe 2": 0.8743,
-      "Rappel classe 2": 0.869,
-      "F1 classe 2": 0.8716,
-      "Secondes": 29.5902
-    },
-    {
-      "Méthode": "Vote SVM linéaire + logistique",
-      "Accuracy": 0.8661,
-      "Précision classe 2": 0.8555,
-      "Rappel classe 2": 0.881,
-      "F1 classe 2": 0.868,
-      "Secondes": 25.6766
-    },
-    {
-      "Méthode": "Référence SVM RBF",
-      "Accuracy": 0.878,
-      "Précision classe 2": 0.9504,
-      "Rappel classe 2": 0.7976,
-      "F1 classe 2": 0.8673,
-      "Secondes": 6.7484
-    },
-    {
-      "Méthode": "Sélection F 1000 + SVM RBF",
-      "Accuracy": 0.8661,
-      "Précision classe 2": 0.9073,
-      "Rappel classe 2": 0.8155,
-      "F1 classe 2": 0.8589,
-      "Secondes": 3.0055
-    },
-    {
-      "Méthode": "PCA 100 + SVM linéaire",
-      "Accuracy": 0.8571,
-      "Précision classe 2": 0.8846,
-      "Rappel classe 2": 0.8214,
-      "F1 classe 2": 0.8519,
-      "Secondes": 15.6009
-    },
-    {
-      "Méthode": "Sélection F 1000 + PCA 100 + SVM linéaire",
-      "Accuracy": 0.8304,
-      "Précision classe 2": 0.8323,
-      "Rappel classe 2": 0.8274,
-      "F1 classe 2": 0.8299,
-      "Secondes": 9.2693
-    },
-    {
-      "Méthode": "PCA 300 + SVM linéaire",
-      "Accuracy": 0.8214,
-      "Précision classe 2": 0.8293,
-      "Rappel classe 2": 0.8095,
-      "F1 classe 2": 0.8193,
-      "Secondes": 9.1722
-    },
-    {
-      "Méthode": "Sélection F 500 + SVM linéaire",
-      "Accuracy": 0.7857,
-      "Précision classe 2": 0.7927,
-      "Rappel classe 2": 0.7738,
-      "F1 classe 2": 0.7831,
-      "Secondes": 5.3337
-    },
-    {
-      "Méthode": "Forêt sélection 500 + SVM linéaire",
-      "Accuracy": 0.7708,
-      "Précision classe 2": 0.76,
-      "Rappel classe 2": 0.7917,
-      "F1 classe 2": 0.7755,
-      "Secondes": 4.5222
-    }
-  ]
+  "protocole_initial": "80 % entraînement, 20 % validation stratifiée, graine 42."
 }

@@ -11,22 +11,22 @@ Préparation : imputation médiane, suppression des constantes et standardisatio
 Classe positive : 2 (présence de volcan). Mesures sur la validation.
 Les méthodes d'ensemble sont évaluées séparément, sans combinaison entre les essais.
 
-SVM linéaire : accuracy=0.8720, précision=0.8571, rappel=0.8929, F1=0.8746, durée=3.3s ; paramètres=SVC(C=1, kernel='linear')
-Régression logistique : accuracy=0.8661, précision=0.8555, rappel=0.8810, F1=0.8680, durée=0.5s ; paramètres=LogisticRegression(max_iter=1500, random_state=42)
-SVM RBF : accuracy=0.8780, précision=0.9504, rappel=0.7976, F1=0.8673, durée=5.6s ; paramètres=SVC(C=1)
-Forêt aléatoire : accuracy=0.8363, précision=0.8087, rappel=0.8810, F1=0.8433, durée=2.5s ; paramètres=RandomForestClassifier(n_estimators=150, n_jobs=2, random_state=42)
-Bagging : accuracy=0.8363, précision=0.8383, rappel=0.8333, F1=0.8358, durée=42.3s ; paramètres=BaggingClassifier(n_estimators=30, n_jobs=2, random_state=42)
-Wagging : accuracy=0.8065, précision=0.7877, rappel=0.8393, F1=0.8127, durée=96.5s ; paramètres=Wagging()
-AdaBoost discret : accuracy=0.8185, précision=0.8591, rappel=0.7619, F1=0.8076, durée=8.9s ; paramètres=AdaBoostClassifier(algorithm='SAMME', random_state=42)
-Bayes naïf gaussien : accuracy=0.8185, précision=0.8849, rappel=0.7321, F1=0.8013, durée=0.5s ; paramètres=GaussianNB()
-AdaBoost réel : accuracy=0.7857, précision=0.7759, rappel=0.8036, F1=0.7895, durée=6.6s ; paramètres=AdaBoostClassifier(random_state=42)
-LogitBoost : accuracy=0.7976, précision=0.8378, rappel=0.7381, F1=0.7848, durée=6.0s ; paramètres=LogitBoost()
-EmphasisBoost : accuracy=0.8006, précision=0.8531, rappel=0.7262, F1=0.7846, durée=6.4s ; paramètres=EmphasisBoost()
-SVM polynomial : accuracy=0.6488, précision=0.5880, rappel=0.9940, F1=0.7389, durée=9.0s ; paramètres=SVC(C=1, kernel='poly')
-Arbre de décision : accuracy=0.7321, précision=0.7321, rappel=0.7321, F1=0.7321, durée=2.3s ; paramètres=DecisionTreeClassifier(random_state=42)
-KNN k=3 : accuracy=0.6577, précision=0.6047, rappel=0.9107, F1=0.7268, durée=0.5s ; paramètres=KNeighborsClassifier(n_neighbors=3)
-KNN k=5 : accuracy=0.6399, précision=0.5880, rappel=0.9345, F1=0.7218, durée=0.5s ; paramètres=KNeighborsClassifier()
-KNN k=11 : accuracy=0.6101, précision=0.5623, rappel=0.9940, F1=0.7183, durée=0.5s ; paramètres=KNeighborsClassifier(n_neighbors=11)
+SVM linéaire : accuracy=0.8720, précision=0.8571, rappel=0.8929, F1=0.8746, durée=3.1s ; paramètres=SVC(C=1, kernel='linear')
+Régression logistique : accuracy=0.8661, précision=0.8555, rappel=0.8810, F1=0.8680, durée=0.6s ; paramètres=LogisticRegression(max_iter=1500, random_state=42)
+SVM RBF : accuracy=0.8780, précision=0.9504, rappel=0.7976, F1=0.8673, durée=5.2s ; paramètres=SVC(C=1)
+Forêt aléatoire : accuracy=0.8363, précision=0.8087, rappel=0.8810, F1=0.8433, durée=3.8s ; paramètres=RandomForestClassifier(n_estimators=150, n_jobs=2, random_state=42)
+Bagging : accuracy=0.8363, précision=0.8383, rappel=0.8333, F1=0.8358, durée=37.7s ; paramètres=BaggingClassifier(n_estimators=30, n_jobs=2, random_state=42)
+Wagging : accuracy=0.8065, précision=0.7877, rappel=0.8393, F1=0.8127, durée=144.8s ; paramètres=Wagging()
+AdaBoost discret : accuracy=0.8185, précision=0.8591, rappel=0.7619, F1=0.8076, durée=9.8s ; paramètres=AdaBoostClassifier(algorithm='SAMME', random_state=42)
+Bayes naïf gaussien : accuracy=0.8185, précision=0.8849, rappel=0.7321, F1=0.8013, durée=0.6s ; paramètres=GaussianNB()
+AdaBoost réel : accuracy=0.7857, précision=0.7759, rappel=0.8036, F1=0.7895, durée=9.7s ; paramètres=AdaBoostClassifier(random_state=42)
+LogitBoost : accuracy=0.7976, précision=0.8378, rappel=0.7381, F1=0.7848, durée=9.2s ; paramètres=LogitBoost()
+EmphasisBoost : accuracy=0.8006, précision=0.8531, rappel=0.7262, F1=0.7846, durée=9.7s ; paramètres=EmphasisBoost()
+SVM polynomial : accuracy=0.6488, précision=0.5880, rappel=0.9940, F1=0.7389, durée=6.3s ; paramètres=SVC(C=1, kernel='poly')
+Arbre de décision : accuracy=0.7321, précision=0.7321, rappel=0.7321, F1=0.7321, durée=3.8s ; paramètres=DecisionTreeClassifier(random_state=42)
+KNN k=3 : accuracy=0.6577, précision=0.6047, rappel=0.9107, F1=0.7268, durée=0.7s ; paramètres=KNeighborsClassifier(n_neighbors=3)
+KNN k=5 : accuracy=0.6399, précision=0.5880, rappel=0.9345, F1=0.7218, durée=0.7s ; paramètres=KNeighborsClassifier()
+KNN k=11 : accuracy=0.6101, précision=0.5623, rappel=0.9940, F1=0.7183, durée=0.7s ; paramètres=KNeighborsClassifier(n_neighbors=11)
 
 Classement provisoire par F1 puis accuracy : SVM linéaire.
 === Fin des essais de classification ===
@@ -36,21 +36,21 @@ Même séparation stratifiée que les essais précédents, graine 42.
 1 344 images d'entraînement et 336 de validation. Classe positive : 2.
 Pipelines ajustés sur l'entraînement. Classement par F1 puis accuracy.
 
-Empilement SVM + forêt + logistique : accuracy=0.8839, précision=0.8686, rappel=0.9048, F1=0.8863, durée=27.5s
-Vote SVM RBF + forêt + logistique : accuracy=0.8839, précision=0.8862, rappel=0.8810, F1=0.8836, durée=29.8s
-Bagging de SVM linéaires : accuracy=0.8839, précision=0.8957, rappel=0.8690, F1=0.8822, durée=22.0s
-PCA 200 + SVM RBF : accuracy=0.8810, précision=0.8902, rappel=0.8690, F1=0.8795, durée=2.4s
-PCA 200 + vote SVM RBF et forêt : accuracy=0.8750, précision=0.8750, rappel=0.8750, F1=0.8750, durée=5.6s
-Référence SVM linéaire : accuracy=0.8720, précision=0.8571, rappel=0.8929, F1=0.8746, durée=4.3s
-Vote SVM RBF + forêt : accuracy=0.8720, précision=0.8743, rappel=0.8690, F1=0.8716, durée=29.6s
-Vote SVM linéaire + logistique : accuracy=0.8661, précision=0.8555, rappel=0.8810, F1=0.8680, durée=25.7s
+Empilement SVM + forêt + logistique : accuracy=0.8839, précision=0.8686, rappel=0.9048, F1=0.8863, durée=34.4s
+Vote SVM RBF + forêt + logistique : accuracy=0.8839, précision=0.8862, rappel=0.8810, F1=0.8836, durée=30.1s
+Bagging de SVM linéaires : accuracy=0.8839, précision=0.8957, rappel=0.8690, F1=0.8822, durée=9.1s
+PCA 200 + SVM RBF : accuracy=0.8810, précision=0.8902, rappel=0.8690, F1=0.8795, durée=3.0s
+PCA 200 + vote SVM RBF et forêt : accuracy=0.8750, précision=0.8750, rappel=0.8750, F1=0.8750, durée=8.1s
+Référence SVM linéaire : accuracy=0.8720, précision=0.8571, rappel=0.8929, F1=0.8746, durée=4.2s
+Vote SVM RBF + forêt : accuracy=0.8720, précision=0.8743, rappel=0.8690, F1=0.8716, durée=27.2s
+Vote SVM linéaire + logistique : accuracy=0.8661, précision=0.8555, rappel=0.8810, F1=0.8680, durée=13.0s
 Référence SVM RBF : accuracy=0.8780, précision=0.9504, rappel=0.7976, F1=0.8673, durée=6.7s
-Sélection F 1000 + SVM RBF : accuracy=0.8661, précision=0.9073, rappel=0.8155, F1=0.8589, durée=3.0s
-PCA 100 + SVM linéaire : accuracy=0.8571, précision=0.8846, rappel=0.8214, F1=0.8519, durée=15.6s
-Sélection F 1000 + PCA 100 + SVM linéaire : accuracy=0.8304, précision=0.8323, rappel=0.8274, F1=0.8299, durée=9.3s
-PCA 300 + SVM linéaire : accuracy=0.8214, précision=0.8293, rappel=0.8095, F1=0.8193, durée=9.2s
-Sélection F 500 + SVM linéaire : accuracy=0.7857, précision=0.7927, rappel=0.7738, F1=0.7831, durée=5.3s
-Forêt sélection 500 + SVM linéaire : accuracy=0.7708, précision=0.7600, rappel=0.7917, F1=0.7755, durée=4.5s
+Sélection F 1000 + SVM RBF : accuracy=0.8661, précision=0.9073, rappel=0.8155, F1=0.8589, durée=3.5s
+PCA 100 + SVM linéaire : accuracy=0.8571, précision=0.8846, rappel=0.8214, F1=0.8519, durée=27.8s
+Sélection F 1000 + PCA 100 + SVM linéaire : accuracy=0.8304, précision=0.8323, rappel=0.8274, F1=0.8299, durée=14.7s
+PCA 300 + SVM linéaire : accuracy=0.8214, précision=0.8293, rappel=0.8095, F1=0.8193, durée=14.3s
+Sélection F 500 + SVM linéaire : accuracy=0.7857, précision=0.7927, rappel=0.7738, F1=0.7831, durée=7.5s
+Forêt sélection 500 + SVM linéaire : accuracy=0.7708, précision=0.7600, rappel=0.7917, F1=0.7755, durée=6.7s
 
 Meilleur F1 : Empilement SVM + forêt + logistique
 Écart de F1 avec la meilleure référence : 0.0117
@@ -63,55 +63,55 @@ Préparation réapprise dans chaque pli. Classe positive : 2.
 Classement des candidats par F1 moyen, puis accuracy.
 
 Empilement SVM + forêt + logistique
-  Pli 1 : accuracy=0.8512, précision=0.8598, rappel=0.8393, F1=0.8494, durée=27.6s
-  Pli 2 : accuracy=0.8244, précision=0.8303, rappel=0.8155, F1=0.8228, durée=27.1s
-  Pli 3 : accuracy=0.8810, précision=0.8902, rappel=0.8690, F1=0.8795, durée=28.7s
-  Pli 4 : accuracy=0.8780, précision=0.9045, rappel=0.8452, F1=0.8738, durée=29.3s
-  Pli 5 : accuracy=0.8690, précision=0.8780, rappel=0.8571, F1=0.8675, durée=27.5s
+  Pli 1 : accuracy=0.8512, précision=0.8598, rappel=0.8393, F1=0.8494, durée=34.9s
+  Pli 2 : accuracy=0.8244, précision=0.8303, rappel=0.8155, F1=0.8228, durée=32.2s
+  Pli 3 : accuracy=0.8810, précision=0.8902, rappel=0.8690, F1=0.8795, durée=32.1s
+  Pli 4 : accuracy=0.8780, précision=0.9045, rappel=0.8452, F1=0.8738, durée=32.3s
+  Pli 5 : accuracy=0.8690, précision=0.8780, rappel=0.8571, F1=0.8675, durée=32.3s
   Moyenne Accuracy : 0.8607 ± 0.0234
   Moyenne Précision classe 2 : 0.8726 ± 0.0288
   Moyenne Rappel classe 2 : 0.8452 ± 0.0202
   Moyenne F1 classe 2 : 0.8586 ± 0.0230
 
 Vote SVM RBF + forêt + logistique
-  Pli 1 : accuracy=0.8661, précision=0.8820, rappel=0.8452, F1=0.8632, durée=30.2s
-  Pli 2 : accuracy=0.8214, précision=0.8253, rappel=0.8155, F1=0.8204, durée=30.0s
-  Pli 3 : accuracy=0.8869, précision=0.9012, rappel=0.8690, F1=0.8848, durée=29.4s
-  Pli 4 : accuracy=0.8661, précision=0.8917, rappel=0.8333, F1=0.8615, durée=21.0s
-  Pli 5 : accuracy=0.8750, précision=0.8750, rappel=0.8750, F1=0.8750, durée=30.8s
+  Pli 1 : accuracy=0.8661, précision=0.8820, rappel=0.8452, F1=0.8632, durée=26.8s
+  Pli 2 : accuracy=0.8214, précision=0.8253, rappel=0.8155, F1=0.8204, durée=26.9s
+  Pli 3 : accuracy=0.8869, précision=0.9012, rappel=0.8690, F1=0.8848, durée=28.6s
+  Pli 4 : accuracy=0.8661, précision=0.8917, rappel=0.8333, F1=0.8615, durée=31.7s
+  Pli 5 : accuracy=0.8750, précision=0.8750, rappel=0.8750, F1=0.8750, durée=27.5s
   Moyenne Accuracy : 0.8631 ± 0.0248
   Moyenne Précision classe 2 : 0.8750 ± 0.0295
   Moyenne Rappel classe 2 : 0.8476 ± 0.0248
   Moyenne F1 classe 2 : 0.8610 ± 0.0246
 
 Bagging de SVM linéaires
-  Pli 1 : accuracy=0.8542, précision=0.8790, rappel=0.8214, F1=0.8492, durée=16.1s
-  Pli 2 : accuracy=0.8274, précision=0.8526, rappel=0.7917, F1=0.8210, durée=10.5s
-  Pli 3 : accuracy=0.8750, précision=0.8938, rappel=0.8512, F1=0.8720, durée=10.9s
-  Pli 4 : accuracy=0.8780, précision=0.9379, rappel=0.8095, F1=0.8690, durée=10.8s
-  Pli 5 : accuracy=0.8661, précision=0.8727, rappel=0.8571, F1=0.8649, durée=11.4s
+  Pli 1 : accuracy=0.8542, précision=0.8790, rappel=0.8214, F1=0.8492, durée=13.3s
+  Pli 2 : accuracy=0.8274, précision=0.8526, rappel=0.7917, F1=0.8210, durée=8.9s
+  Pli 3 : accuracy=0.8750, précision=0.8938, rappel=0.8512, F1=0.8720, durée=9.8s
+  Pli 4 : accuracy=0.8780, précision=0.9379, rappel=0.8095, F1=0.8690, durée=12.2s
+  Pli 5 : accuracy=0.8661, précision=0.8727, rappel=0.8571, F1=0.8649, durée=11.0s
   Moyenne Accuracy : 0.8601 ± 0.0205
   Moyenne Précision classe 2 : 0.8872 ± 0.0320
   Moyenne Rappel classe 2 : 0.8262 ± 0.0277
   Moyenne F1 classe 2 : 0.8552 ± 0.0210
 
 PCA 200 + SVM RBF
-  Pli 1 : accuracy=0.8839, précision=0.9216, rappel=0.8393, F1=0.8785, durée=5.2s
-  Pli 2 : accuracy=0.8393, précision=0.8608, rappel=0.8095, F1=0.8344, durée=7.3s
-  Pli 3 : accuracy=0.8899, précision=0.9281, rappel=0.8452, F1=0.8847, durée=6.3s
-  Pli 4 : accuracy=0.8988, précision=0.9467, rappel=0.8452, F1=0.8931, durée=3.6s
-  Pli 5 : accuracy=0.8363, précision=0.8424, rappel=0.8274, F1=0.8348, durée=3.1s
+  Pli 1 : accuracy=0.8839, précision=0.9216, rappel=0.8393, F1=0.8785, durée=3.5s
+  Pli 2 : accuracy=0.8393, précision=0.8608, rappel=0.8095, F1=0.8344, durée=3.3s
+  Pli 3 : accuracy=0.8899, précision=0.9281, rappel=0.8452, F1=0.8847, durée=3.0s
+  Pli 4 : accuracy=0.8988, précision=0.9467, rappel=0.8452, F1=0.8931, durée=3.4s
+  Pli 5 : accuracy=0.8363, précision=0.8424, rappel=0.8274, F1=0.8348, durée=4.4s
   Moyenne Accuracy : 0.8696 ± 0.0296
   Moyenne Précision classe 2 : 0.8999 ± 0.0455
   Moyenne Rappel classe 2 : 0.8333 ± 0.0152
   Moyenne F1 classe 2 : 0.8651 ± 0.0283
 
 SVM linéaire
-  Pli 1 : accuracy=0.8274, précision=0.8198, rappel=0.8393, F1=0.8294, durée=8.5s
-  Pli 2 : accuracy=0.8006, précision=0.7821, rappel=0.8333, F1=0.8069, durée=6.2s
-  Pli 3 : accuracy=0.8542, précision=0.8521, rappel=0.8571, F1=0.8546, durée=4.9s
-  Pli 4 : accuracy=0.8244, précision=0.8344, rappel=0.8095, F1=0.8218, durée=6.4s
-  Pli 5 : accuracy=0.8304, précision=0.8284, rappel=0.8333, F1=0.8309, durée=8.6s
+  Pli 1 : accuracy=0.8274, précision=0.8198, rappel=0.8393, F1=0.8294, durée=4.6s
+  Pli 2 : accuracy=0.8006, précision=0.7821, rappel=0.8333, F1=0.8069, durée=4.6s
+  Pli 3 : accuracy=0.8542, précision=0.8521, rappel=0.8571, F1=0.8546, durée=4.2s
+  Pli 4 : accuracy=0.8244, précision=0.8344, rappel=0.8095, F1=0.8218, durée=4.2s
+  Pli 5 : accuracy=0.8304, précision=0.8284, rappel=0.8333, F1=0.8309, durée=4.2s
   Moyenne Accuracy : 0.8274 ± 0.0191
   Moyenne Précision classe 2 : 0.8233 ± 0.0259
   Moyenne Rappel classe 2 : 0.8345 ± 0.0170
@@ -151,5 +151,5 @@ Linéaire, PCA 200 : réussite=0.8411, précision=0.8532, rappel=0.8250, F1=0.83
 RBF final, PCA 200 : réussite=0.8798, précision=0.8892, rappel=0.8679, F1=0.8783
 RBF sans standardisation, C=1 : réussite=0.8750, précision=0.9238, rappel=0.8179, F1=0.8674
 RBF standardisé, C=1 : réussite=0.8643, précision=0.9304, rappel=0.7881, F1=0.8531
-Matrice hors pli du SVM final à paramètres fixes : [[749, 91], [111, 729]]
+Matrice hors pli du SVM avec validation imbriquée : [[757, 83], [130, 710]]
 === Fin des compléments ===

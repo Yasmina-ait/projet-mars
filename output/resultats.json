@@ -117,7 +117,7 @@
       "Précision classe 2": 0.88125,
       "Rappel classe 2": 0.8392857142857143,
       "F1 classe 2": 0.8597560975609756,
-      "Secondes": 153.042118600104,
+      "Secondes": 119.5216087999288,
       "Paramètres": "{'PCA': 200, 'C': 1, 'gamma': 'scale'}"
     },
     {
@@ -127,7 +127,7 @@
       "Précision classe 2": 0.8888888888888888,
       "Rappel classe 2": 0.8095238095238095,
       "F1 classe 2": 0.8473520249221184,
-      "Secondes": 119.04601659998298,
+      "Secondes": 127.53844700008631,
       "Paramètres": "{'PCA': 'sans', 'C': 10, 'gamma': 'scale'}"
     },
     {
@@ -137,7 +137,7 @@
       "Précision classe 2": 0.9012345679012346,
       "Rappel classe 2": 0.8690476190476191,
       "F1 classe 2": 0.8848484848484849,
-      "Secondes": 114.55688060005195,
+      "Secondes": 143.75293039996177,
       "Paramètres": "{'PCA': 50, 'C': 3, 'gamma': 'scale'}"
     },
     {
@@ -147,7 +147,7 @@
       "Précision classe 2": 0.9411764705882353,
       "Rappel classe 2": 0.8571428571428571,
       "F1 classe 2": 0.897196261682243,
-      "Secondes": 114.73467370006256,
+      "Secondes": 122.91601390019059,
       "Paramètres": "{'PCA': 200, 'C': 1, 'gamma': 'scale'}"
     },
     {
@@ -157,7 +157,7 @@
       "Précision classe 2": 0.8666666666666667,
       "Rappel classe 2": 0.8511904761904762,
       "F1 classe 2": 0.8588588588588588,
-      "Secondes": 114.33165389997885,
+      "Secondes": 110.5108682999853,
       "Paramètres": "{'PCA': 50, 'C': 10, 'gamma': 'auto'}"
     }
   ],

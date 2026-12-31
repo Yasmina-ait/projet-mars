@@ -38,8 +38,9 @@ def lignes_scores():
 
 
 def lignes_comparaison():
+    noms = {"RBF final, PCA 200": "RBF PCA 200, paramètres fixes"}
     return "".join(
-        f"<tr><td>{echapper(r['Méthode'])}</td><td>{pct(r['Accuracy'])}</td>"
+        f"<tr><td>{echapper(noms.get(r['Méthode'], r['Méthode']))}</td><td>{pct(r['Accuracy'])}</td>"
         f"<td>{pct(r['Précision classe 2'])}</td><td>{pct(r['Rappel classe 2'])}</td>"
         f"<td><b>{pct(r['F1 classe 2'])}</b></td></tr>"
         for r in COMPLEMENTS["moyennes"]
@@ -125,7 +126,7 @@ a {{ color: #28626a; overflow-wrap: anywhere; }}
 <figure><div class="photos">
 <img src="../rapport/figures/sans_volcan_sujet.png" alt="Exemple sans volcan">
 <img src="../rapport/figures/avec_volcan_sujet.png" alt="Exemple avec volcan">
-</div><figcaption>Sans volcan / avec volcan. Extraits des figures 1 et 2 du sujet de projet, p. 1.</figcaption></figure>
+</div><figcaption>Figure 1. Sans volcan / avec volcan. Extraits des figures 1 et 2 du sujet de projet, p. 1.</figcaption></figure>
 <figure class="graphique"><img src="../rapport/figures/zeros.png" alt="Histogramme de la part de zéros par attribut">
 <figcaption>Figure 2. Part de zéros par attribut sur le jeu étiqueté.</figcaption></figure>
 </div>
@@ -136,7 +137,7 @@ a {{ color: #28626a; overflow-wrap: anywhere; }}
 <h2>2. Protocole</h2>
 <p>Les premiers essais comparent des méthodes du cours, puis des combinaisons de SVM, de forêt et de régression logistique. Les résultats initiaux figurent en annexe.</p>
 <h3>Comparaison des préparations</h3>
-<p>Les premiers modèles étaient standardisés. Une standardisation donne davantage de poids aux variations des attributs rares. Sur des HOG riches en zéros, cela peut modifier les distances utiles au noyau RBF. Le test ci-dessous vérifie l’effet sur ces données.</p>
+<p>Les premiers modèles étaient standardisés. Une standardisation donne davantage de poids aux variations des attributs rares. Sur des HOG riches en zéros, cela peut modifier les distances utiles au noyau RBF. Le test de la page 3 vérifie l’effet sur ces données.</p>
 <p>Pour isoler cette étape, les deux SVM RBF utilisent C = 1 et gamma = scale, sans PCA. La seule différence de préparation est la standardisation. Gamma est calculé par le SVM sur les données transformées.</p>
 <h3>Recherche imbriquée</h3>
 <p>Cinq plis stratifiés, graine 2026, servent à l’évaluation. Pour le SVM réglé, trois plis internes choisissent C parmi 1, 3 et 10, gamma parmi scale et auto, et la PCA parmi aucune, 50, 100 ou 200 composantes. Le choix maximise le F1 de la classe 2 [3].</p>
@@ -151,11 +152,13 @@ a {{ color: #28626a; overflow-wrap: anywhere; }}
 <h2>3. Résultats sur cinq plis</h2>
 <p>Les scores sont des moyennes des plis. Pour le SVM réglé, les paramètres sont choisis dans les plis internes. Les autres modèles gardent leurs paramètres fixes.</p>
 {tableau(["Méthode", "Réussite", "Précision", "Rappel", "F1 ± écart-type"], lignes_scores())}
+<div class="encadre"><b>Modèle retenu.</b> SVM RBF sans standardisation, avec PCA 200, C = 3, gamma = scale.</div>
 <h3>Comparaisons à paramètres fixés</h3>
 {tableau(["Méthode", "Réussite", "Précision", "Rappel", "F1"], lignes_comparaison())}
 <p>Sans standardisation, le F1 passe de {pct(standard)} à {pct(sans_standard)} pour C = 1. Avec PCA 200 et C = 3, le RBF obtient {pct(rbf)} contre {pct(lineaire)} pour le linéaire.</p>
-<h3>Matrice du SVM final à paramètres fixes</h3>
-<p>Prédictions hors pli, PCA 200, C = 3, gamma = scale. Ce tableau concerne le modèle fixe choisi après exploration.</p>
+<p><b>Estimation à retenir : 86,96 % de F1.</b> Elle provient de la validation imbriquée. Le score de 87,83 % du RBF à paramètres fixes est optimiste, car ces paramètres ont été choisis à partir de l’ensemble des données.</p>
+<h3>Matrice de validation imbriquée</h3>
+<p>Chaque prédiction provient du pli externe, après choix des paramètres sur les seuls plis internes.</p>
 {tableau(["Classe réelle", "Prévu sans volcan", "Prévu avec volcan"], f"<tr><td>Sans volcan</td><td>{m[0][0]}</td><td>{m[0][1]}</td></tr><tr><td>Avec volcan</td><td>{m[1][0]}</td><td>{m[1][1]}</td></tr>")}
 {bas(3)}
 </section>
@@ -163,13 +166,13 @@ a {{ color: #28626a; overflow-wrap: anywhere; }}
 <div class="haut">PROJET MARS · INTERPRÉTATION</div>
 <h2>4. Interprétation et perspectives</h2>
 <p>Le RBF dépasse le noyau linéaire dans la comparaison à PCA 200 et C = 3. Une explication possible est que certaines combinaisons de gradients séparent les classes avec une frontière courbe. Le score seul ne démontre pas cette cause.</p>
-<p>Quand la précision dépasse le rappel, les prédictions positives sont relativement fiables, mais des images avec volcan restent classées sans volcan. Dans la matrice, {m[1][0]} images avec volcan sont manquées et {m[0][1]} images sans volcan sont classées avec volcan.</p>
+<p>Ici, la précision dépasse le rappel. Les prédictions positives sont relativement fiables, mais des images avec volcan restent classées sans volcan. Dans la matrice, {m[1][0]} images avec volcan sont manquées et {m[0][1]} images sans volcan sont classées avec volcan.</p>
 <h3>Travail propre au projet</h3>
 <p>Les essais incluent des adaptations pédagogiques de Wagging, LogitBoost et EmphasisBoost. Wagging pondère les exemples aléatoirement. LogitBoost utilise 50 arbres de profondeur 1 et un taux de 0,1. EmphasisBoost utilise 50 arbres de profondeur 1 et lambda = 0,5. Ces variantes sont des méthodes connues adaptées au notebook.</p>
 <p>La comparaison sans standardisation, puis la recherche de PCA et de paramètres, constituent une piste adaptée aux HOG de ce projet. Le gain sur le vote reste faible et les données ont servi aux choix précédents.</p>
 <h3>Suites possibles</h3>
 <p>Vérifier l’ordre spatial des HOG avant de comparer des regroupements par zone de l’image. Ajuster le seuil de décision sur des plis internes si l’on souhaite retrouver plus de volcans, puis mesurer le coût en fausses alertes.</p>
-<p>Le CSV final contient {effectifs.get('1', 0)} classes 1 et {effectifs.get('2', 0)} classes 2. Il diffère sur 26 lignes de la version précédente. Aucun envoi au professeur n’est confirmé. Si l’ancienne version a été envoyée, transmettre la nouvelle selon les règles du sujet.</p>
+<p>Le CSV final contient {effectifs.get('1', 0)} classes 1 et {effectifs.get('2', 0)} classes 2. Les classes réelles des images inconnues ne sont pas disponibles pour mesurer le score final.</p>
 <h3>Bibliographie</h3>
 <p>[1] N. Dalal et B. Triggs, « Histograms of Oriented Gradients for Human Detection », CVPR, 2005. <a href="https://doi.org/10.1109/CVPR.2005.177">doi:10.1109/CVPR.2005.177</a></p>
 <p>[2] C. Cortes et V. Vapnik, « Support-Vector Networks », Machine Learning, 20, 273-297, 1995. <a href="https://doi.org/10.1007/BF00994018">doi:10.1007/BF00994018</a></p>
