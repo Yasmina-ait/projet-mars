@@ -144,3 +144,12 @@ Pli 4 : F1=0.8972, réussite=0.9018, paramètres={'PCA': 200, 'C': 1, 'gamma': '
 Pli 5 : F1=0.8589, réussite=0.8601, paramètres={'PCA': 50, 'C': 10, 'gamma': 'auto'}
 Modèle retenu : SVM RBF sans standardisation (réglé)
 === Fin de la recherche SVM ===
+
+=== Compléments du rapport ===
+Comparaisons sur les mêmes 5 plis, graine 2026.
+Linéaire, PCA 200 : réussite=0.8411, précision=0.8532, rappel=0.8250, F1=0.8387
+RBF final, PCA 200 : réussite=0.8798, précision=0.8892, rappel=0.8679, F1=0.8783
+RBF sans standardisation, C=1 : réussite=0.8750, précision=0.9238, rappel=0.8179, F1=0.8674
+RBF standardisé, C=1 : réussite=0.8643, précision=0.9304, rappel=0.7881, F1=0.8531
+Matrice hors pli du SVM final à paramètres fixes : [[749, 91], [111, 729]]
+=== Fin des compléments ===
