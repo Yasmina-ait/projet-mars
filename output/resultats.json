@@ -1,0 +1,180 @@
+{
+  "scores": {
+    "Bagging de SVM linéaires": {
+      "Accuracy": {
+        "moyenne": 0.8601190476190477,
+        "ecart_type": 0.020511977309658102
+      },
+      "Précision classe 2": {
+        "moyenne": 0.8871906602987758,
+        "ecart_type": 0.03198905629416121
+      },
+      "Rappel classe 2": {
+        "moyenne": 0.8261904761904761,
+        "ecart_type": 0.027728130235362178
+      },
+      "F1 classe 2": {
+        "moyenne": 0.8552088185186708,
+        "ecart_type": 0.02104063640086758
+      }
+    },
+    "Empilement SVM + forêt + logistique": {
+      "Accuracy": {
+        "moyenne": 0.8607142857142858,
+        "ecart_type": 0.023377782007923214
+      },
+      "Précision classe 2": {
+        "moyenne": 0.8725620819033899,
+        "ecart_type": 0.028766122007376105
+      },
+      "Rappel classe 2": {
+        "moyenne": 0.8452380952380952,
+        "ecart_type": 0.02018550590215854
+      },
+      "F1 classe 2": {
+        "moyenne": 0.8586109037675304,
+        "ecart_type": 0.022985734018746488
+      }
+    },
+    "PCA 200 + SVM RBF": {
+      "Accuracy": {
+        "moyenne": 0.8696428571428572,
+        "ecart_type": 0.02956781954052331
+      },
+      "Précision classe 2": {
+        "moyenne": 0.8999047210752348,
+        "ecart_type": 0.04551810194865388
+      },
+      "Rappel classe 2": {
+        "moyenne": 0.8333333333333334,
+        "ecart_type": 0.015175653314264254
+      },
+      "F1 classe 2": {
+        "moyenne": 0.8651024598902783,
+        "ecart_type": 0.028325737730943792
+      }
+    },
+    "SVM RBF sans standardisation (réglé)": {
+      "Accuracy": {
+        "moyenne": 0.8732142857142857,
+        "ecart_type": 0.020251221233576214
+      },
+      "Précision classe 2": {
+        "moyenne": 0.8958433188090051,
+        "ecart_type": 0.028269976550323105
+      },
+      "Rappel classe 2": {
+        "moyenne": 0.8452380952380952,
+        "ecart_type": 0.022665991386499718
+      },
+      "F1 classe 2": {
+        "moyenne": 0.8696023455745362,
+        "ecart_type": 0.020623511126925592
+      }
+    },
+    "SVM linéaire": {
+      "Accuracy": {
+        "moyenne": 0.8273809523809523,
+        "ecart_type": 0.019056917373312034
+      },
+      "Précision classe 2": {
+        "moyenne": 0.8233439095780645,
+        "ecart_type": 0.025903951165029148
+      },
+      "Rappel classe 2": {
+        "moyenne": 0.8345238095238094,
+        "ecart_type": 0.017045025075328978
+      },
+      "F1 classe 2": {
+        "moyenne": 0.8287080795465395,
+        "ecart_type": 0.017311474029874412
+      }
+    },
+    "Vote SVM RBF + forêt + logistique": {
+      "Accuracy": {
+        "moyenne": 0.8630952380952381,
+        "ecart_type": 0.02481150595317423
+      },
+      "Précision classe 2": {
+        "moyenne": 0.8750486191166387,
+        "ecart_type": 0.029523664651761365
+      },
+      "Rappel classe 2": {
+        "moyenne": 0.8476190476190476,
+        "ecart_type": 0.02475789802748265
+      },
+      "F1 classe 2": {
+        "moyenne": 0.8609936224645105,
+        "ecart_type": 0.02460510487207561
+      }
+    }
+  },
+  "plis_svm_regle": [
+    {
+      "Méthode": "SVM RBF sans standardisation (réglé)",
+      "Pli": 1,
+      "Accuracy": 0.8630952380952381,
+      "Précision classe 2": 0.88125,
+      "Rappel classe 2": 0.8392857142857143,
+      "F1 classe 2": 0.8597560975609756,
+      "Secondes": 153.042118600104,
+      "Paramètres": "{'PCA': 200, 'C': 1, 'gamma': 'scale'}"
+    },
+    {
+      "Méthode": "SVM RBF sans standardisation (réglé)",
+      "Pli": 2,
+      "Accuracy": 0.8541666666666666,
+      "Précision classe 2": 0.8888888888888888,
+      "Rappel classe 2": 0.8095238095238095,
+      "F1 classe 2": 0.8473520249221184,
+      "Secondes": 119.04601659998298,
+      "Paramètres": "{'PCA': 'sans', 'C': 10, 'gamma': 'scale'}"
+    },
+    {
+      "Méthode": "SVM RBF sans standardisation (réglé)",
+      "Pli": 3,
+      "Accuracy": 0.8869047619047619,
+      "Précision classe 2": 0.9012345679012346,
+      "Rappel classe 2": 0.8690476190476191,
+      "F1 classe 2": 0.8848484848484849,
+      "Secondes": 114.55688060005195,
+      "Paramètres": "{'PCA': 50, 'C': 3, 'gamma': 'scale'}"
+    },
+    {
+      "Méthode": "SVM RBF sans standardisation (réglé)",
+      "Pli": 4,
+      "Accuracy": 0.9017857142857143,
+      "Précision classe 2": 0.9411764705882353,
+      "Rappel classe 2": 0.8571428571428571,
+      "F1 classe 2": 0.897196261682243,
+      "Secondes": 114.73467370006256,
+      "Paramètres": "{'PCA': 200, 'C': 1, 'gamma': 'scale'}"
+    },
+    {
+      "Méthode": "SVM RBF sans standardisation (réglé)",
+      "Pli": 5,
+      "Accuracy": 0.8601190476190477,
+      "Précision classe 2": 0.8666666666666667,
+      "Rappel classe 2": 0.8511904761904762,
+      "F1 classe 2": 0.8588588588588588,
+      "Secondes": 114.33165389997885,
+      "Paramètres": "{'PCA': 50, 'C': 10, 'gamma': 'auto'}"
+    }
+  ],
+  "modele": "SVM RBF sans standardisation (réglé)",
+  "parametres_finaux": {
+    "PCA": 200,
+    "C": 3,
+    "gamma": "scale"
+  },
+  "nombre_train": 1680,
+  "nombre_inconnu": 420,
+  "classes_predites": {
+    "1": 213,
+    "2": 207
+  },
+  "nombre_attributs": 3600,
+  "part_zeros": 0.918889880952381,
+  "attributs_constants": 800,
+  "version_sklearn": "1.4.2"
+}
